@@ -1,27 +1,21 @@
 name: ddnet
 channels:
   - defaults
-  - conda-forge
+  - nodefaults
 dependencies:
-  - python=3.9
+  - python=3.10
   - pip
-  - cartopy                     # installed via conda-forge to avoid dependency conflicts
   - pip:
-      # Deep learning
-      - tensorflow==2.14.0
-      - keras==2.14.0
-      - cupy-cuda12x==12.2.0    # GPU array (CUDA 12); use cupy-cuda11x for CUDA 11
-      # Scientific computing
-      - numpy==1.26.1
-      - scipy==1.10.1
-      - scikit-learn==1.2.2
-      - h5py==3.10.0
-      # Visualisation
-      - matplotlib==3.8.1
-      - pillow==10.1.0
-      # Data I/O
-      - pyyaml==6.0.1
-      - requests==2.31.0
-      # Jupyter
-      - notebook
-      - ipython
+      - tensorflow==2.15.1
+      - keras==2.15.0
+      - numpy==1.26.4
+      - scipy==1.15.3
+      - scikit-learn==1.7.2
+      - h5py==3.16.0
+      - PyYAML>=6,<7
+      - matplotlib>=3.10,<3.11
+      - cartopy==0.22.0
+      - netCDF4>=1.7,<1.8
+      - pandas>=2.3,<2.4
+      - notebook>=7,<8
+      - nbconvert>=7,<8

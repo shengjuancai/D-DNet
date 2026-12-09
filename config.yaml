@@ -1,26 +1,28 @@
 # model parameters and data paths
 
 # define path:
-path_eac4_loc: '../results/eac4_lon_lat.npz'                    # longitude and latitude of EAC4 dataset
-path_eac4: '../ddnet_demo/dataset/EAC4/EAC4_pm2p5_aod550_hourly/eac4-{}.npy'    # EAC4 reanalysis dataset
-path_emis: "../ddnet_demo/dataset/emission/CAMS-GLOB-sum_Glb_0.75x0.75_anthro_{}_v5.3_hourly_{}.npz"    # emission dataset
-path_cams: "../ddnet_demo/dataset/CAMS/cams_init/init-{}.npy"                   # CAMS dataset
-path_modis: "../ddnet_demo/dataset/NASA/MOYD08-combined/satellite-{}.npy"       # satellite dataset
-path_refer: "../ddnet_demo/dataset/refer/refer-{}.npy"
+path_eac4_loc: 'results/eac4_lon_lat.npz'                    # longitude and latitude of EAC4 dataset
+path_eac4: 'data/EAC4/EAC4_pm2p5_aod550_hourly/eac4-{}.npy'    # EAC4 reanalysis dataset
+path_emis: "data/emission/CAMS-GLOB-sum_Glb_0.75x0.75_anthro_{}_v5.3_hourly_{}.npz"    # emission dataset
+path_cams: "data/CAMS/cams_init/init-{}.npy"                   # CAMS dataset
+path_modis: "data/NASA/MOYD08-combined/satellite-{}.npy"       # satellite dataset
+path_refer: "data/refer/refer-{}.npy"
+path_correlation_nc: "data/EAC4/global_all_20110101.nc"    # input for the correlation notebook
 
-path_norm_pred: "../ddnet_demo/norm/ddnet_demo/dic_norm_prednet.json"        # normalization parameters
-path_norm_da: "../ddnet_demo/norm/ddnet_demo/dic_norm_danet.json"    # normlization for modis dataset
+path_norm_pred: "norm/dic_norm_prednet.json"        # normalization parameters
+path_norm_da: "norm/dic_norm_danet.json"    # normalization for modis dataset
 
-trained_prednet: "../ddnet_demo/model/PredNet_best.h5"                     # trained PredNet
-trained_danet: "../ddnet_demo/model/DANet_best.h5"                     # trained DANet
+trained_prednet: "model/PredNet_best.h5"                     # trained PredNet
+trained_danet: "model/DANet_best.h5"                     # trained DANet
 
-path_cams_oper: "../ddnet_demo/results/cams_opf/cams-{}.npy"            # operational forecasting from CAMS
-path_out_5days: "../ddnet_demo/results/forecast_5days_ahead/start_{}/"   # outpath for 5day-ahead forecasts
-path_out_long: "../ddnet_demo/results/forecast_long/start_{}/"   # outpath for long-term forecasts
-path_out_da: "../ddnet_demo/results/danet_test_tempo/start_{}/"   # output for temporal DANet test
-path_out_oper: "../ddnet_demo/results/forecast_oper/start_{}/"   # output for operational forecasting
+path_cams_5days: "data/CAMS/cams_resample/start_{}/cams-{}.npy"
+path_cams_oper: "outputs/cams_opf/cams-{}.npy"            # operational forecasting from CAMS
+path_out_5days: "outputs/forecast_5days_ahead/start_{}/"   # outpath for 5day-ahead forecasts
+path_out_long: "outputs/forecast_long/start_{}/"   # outpath for long-term forecasts
+path_out_da: "outputs/danet_test_tempo/start_{}/"   # output for temporal DANet test
+path_out_oper: "outputs/forecast_oper/start_{}/"   # output for operational forecasting
 
-path_figures: "../figures/"                                 # save figures
+path_figures: "outputs/figures/"                                 # save figures
 
 # grid points in studied results
 nx: 241
@@ -53,8 +55,8 @@ end_train_prednet: 2017-12-31 23:00
 batch_size_prednet: 4
 epochs_prednet: 200
 
-prednet_training_save: "../model/PredNet_best_new.h5"     # newly trained PredNet
-his_prednet_training_save: "../model/his_PredNet_training.npz"     # training history for PredNet
+prednet_training_save: "model/PredNet_best_new.h5"     # newly trained PredNet
+his_prednet_training_save: "model/his_PredNet_training.npz"     # training history for PredNet
 
 # ============= setup for DANet ==============================
 
@@ -67,8 +69,15 @@ end_train_danet: 2018-12-31 23:00
 batch_size_danet: 8
 epochs_danet: 100
 
-danet_training_save: "../model/DANet_best_new.h5"     # newly trained PredNet
-his_danet_training_save: "../model/his_DANet_training.npz"     # training history for PredNet
+danet_training_save: "model/DANet_best_new.h5"     # newly trained DANet
+his_danet_training_save: "model/his_DANet_training.npz"     # training history for DANet
 
 # ================ setup for operational forecasting ==========
 da_freq: 4                    # data assimilation frequency, every 4*3 = 12 hours
+
+# Keep defaults for the published experimental setup. Shorten for local checks.
+forecast_horizon_hours: 120
+danet_training_horizon_hours: 45
+danet_train_sample_count: 5840
+danet_test_start_count: 100
+random_seed: 8
